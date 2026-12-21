@@ -12,7 +12,7 @@ installLibreWolf() {
                 "$ESCALATION_TOOL" "$PACKAGER" update && "$ESCALATION_TOOL" "$PACKAGER" install -y librewolf
                 ;;
             dnf)
-                curl -fsSL https://rpm.librewolf.net/librewolf-repo.repo | pkexec tee /etc/yum.repos.d/librewolf.repo > /dev/null
+                curl -fsSL https://rpm.librewolf.net/librewolf-repo.repo | "$ESCALATION_TOOL" tee /etc/yum.repos.d/librewolf.repo > /dev/null
                 "$ESCALATION_TOOL" "$PACKAGER" install -y librewolf
                 ;;
             zypper)
@@ -22,7 +22,7 @@ installLibreWolf() {
                 "$ESCALATION_TOOL" zypper --non-interactive install librewolf
                 ;;
             pacman)
-                "$AUR_HELPER" -S --needed --noconfirm librewolf-bin
+                "$ESCALATION_TOOL" "$PACKAGER" -S --needed --noconfirm librewolf
                 ;;
             xbps-install)
                 printf '%s\n' 'repository=https://github.com/index-0/librewolf-void/releases/latest/download/' | "$ESCALATION_TOOL" tee /etc/xbps.d/20-librewolf.conf > /dev/null
